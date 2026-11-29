@@ -1,8 +1,8 @@
-using System;
 using System.Collections;
 using Players;
 using UI;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 using UnityEngine.SceneManagement;
 
 public class Game_Manager : MonoBehaviour
@@ -57,6 +57,7 @@ public class Game_Manager : MonoBehaviour
         var allFruitsOnThisLevel = FindObjectsByType<Fruit_Manager>();
         TotalFruitsAmount = allFruitsOnThisLevel.Length;
         UIInGameManager.UpdateFruitsUI(FruitsCollected, TotalFruitsAmount);
+        PlayerPrefs.SetInt($"Level{CurrentLevelIndex}TotalFruits", TotalFruitsAmount);
     }
 
     public void AddFruits()
@@ -118,6 +119,7 @@ public class Game_Manager : MonoBehaviour
     public void LevelFinished()
     {
         SaveLevelProgression();
+        SaveBest();
         LoadNextScene();
     }
 
@@ -128,6 +130,24 @@ public class Game_Manager : MonoBehaviour
         {
             PlayerPrefs.SetInt("ContinueLevelIndex", NextLevelIndex);
         }
+    }
+
+    private void SaveBest()
+    {
+        var lastTimeValue = PlayerPrefs.GetFloat($"Level{CurrentLevelIndex}BestTime", 99);
+        if (LevelTimer < lastTimeValue)
+        {
+            PlayerPrefs.SetFloat($"Level{CurrentLevelIndex}BestTime", LevelTimer);
+        }
+
+        var fruitsCollectedBefore = PlayerPrefs.GetInt($"Level{CurrentLevelIndex}FruitsCollected");
+        if (fruitsCollectedBefore < FruitsCollected)
+        {
+            PlayerPrefs.SetFloat($"Level{CurrentLevelIndex}FruitsCollected", FruitsCollected);
+        }
+
+        var totalFruitsInBank = PlayerPrefs.GetInt($"TotalFruitsInBank");
+        PlayerPrefs.SetInt("TotalFruitsInBank", totalFruitsInBank + FruitsCollected);
     }
 
     private void LoadNextScene()
