@@ -2,7 +2,6 @@ using System.Collections;
 using Players;
 using UI;
 using UnityEngine;
-using UnityEngine.PlayerLoop;
 using UnityEngine.SceneManagement;
 
 public class Game_Manager : MonoBehaviour
@@ -146,7 +145,7 @@ public class Game_Manager : MonoBehaviour
             PlayerPrefs.SetFloat($"Level{CurrentLevelIndex}FruitsCollected", FruitsCollected);
         }
 
-        var totalFruitsInBank = PlayerPrefs.GetInt($"TotalFruitsInBank");
+        var totalFruitsInBank = PlayerPrefs.GetInt("TotalFruitsInBank");
         PlayerPrefs.SetInt("TotalFruitsInBank", totalFruitsInBank + FruitsCollected);
     }
 
