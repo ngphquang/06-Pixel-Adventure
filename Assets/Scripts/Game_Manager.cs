@@ -75,8 +75,16 @@ public class Game_Manager : MonoBehaviour
         return RandomFruits;
     }
 
+    public void RemoveFruits()
+    {
+        FruitsCollected--;
+        UIInGameManager.UpdateFruitsUI(FruitsCollected, TotalFruitsAmount);
+    }
+
     public void RespawnPlayer()
     {
+        if (Difficulty_Manager.Instance != null &&
+            Difficulty_Manager.Instance.Difficulty == DifficultyType.Hard) return;
         StartCoroutine(RespawnCoroutine());
     }
 
@@ -129,6 +137,16 @@ public class Game_Manager : MonoBehaviour
         {
             PlayerPrefs.SetInt("ContinueLevelIndex", NextLevelIndex);
         }
+    }
+
+    public void RestartLevel()
+    {
+        UIInGameManager.FadeEffectManager.ScreenFadeEffect(1, 1f, LoadCurrentLevel);
+    }
+
+    private void LoadCurrentLevel()
+    {
+        SceneManager.LoadScene(CurrentLevelIndex);
     }
 
     private void SaveBest()

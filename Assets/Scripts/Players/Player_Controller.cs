@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using Enemies;
 using Unity.VisualScripting;
@@ -9,6 +10,9 @@ namespace Players
     public class Player_Controller : MonoBehaviour
 
     {
+        private DifficultyType GameDifficulty;
+        private Game_Manager GameManager;
+
         [Header("Movement")] [SerializeField] private float PlayerSpeed = 1f;
         [SerializeField] private float PlayerJumpForce = 1f;
         [SerializeField] private float WallSlideFriction = 0.5f;
@@ -69,6 +73,12 @@ namespace Players
 
         private void Start()
         {
+            GameManager = Game_Manager.GameManagerInstance;
+            if (Difficulty_Manager.Instance != null)
+            {
+                GameDifficulty = Difficulty_Manager.Instance.Difficulty;
+            }
+
             IsDead = false;
             DefaultGravityScale = PlayerRigidBody.gravityScale;
             CanControlPLayer(false);
@@ -92,6 +102,50 @@ namespace Players
             AnimationManager();
             LandingManager();
             AirborneManager();
+        }
+
+        public void Damage()
+        {
+            switch (GameDifficulty)
+            {
+                case DifficultyType.Easy:
+                {
+                    if (GameManager.GetFruitsCollected() <= 0)
+                    {
+                        GameManager.RestartLevel();
+                        PlayerDie();
+                    }
+                    else
+                    {
+                        GameManager.RemoveFruits();
+                    }
+
+                    break;
+                }
+                case DifficultyType.Medium:
+                {
+                    if (GameManager.GetFruitsCollected() <= 0)
+                    {
+                        GameManager.RestartLevel();
+                        PlayerDie();
+                    }
+                    else
+                    {
+                        GameManager.RemoveFruits();
+                        GameManager.RemoveFruits();
+                    }
+
+                    break;
+                }
+                case DifficultyType.Hard:
+                {
+                    GameManager.RestartLevel();
+                    PlayerDie();
+                    break;
+                }
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
         }
 
         public void CanControlPLayer(bool controllable)

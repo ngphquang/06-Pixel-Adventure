@@ -1,4 +1,3 @@
-using System;
 using Players;
 using TMPro;
 using UnityEngine;
@@ -18,7 +17,7 @@ namespace UI
         [SerializeField] Skin[] Skins;
 
         [Header("UI References")] [SerializeField]
-        private int CurrentSkinIndex = 0;
+        private int CurrentSkinIndex;
 
         [SerializeField] private Animator SkinAnimator;
         [SerializeField] private TextMeshProUGUI BuyText;

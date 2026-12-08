@@ -12,6 +12,7 @@ namespace Traps
             var player = collider.GetComponent<Player_Controller>();
             if (player != null)
             {
+                player.Damage();
                 player.PlayerDie();
                 Game_Manager.GameManagerInstance.RespawnPlayer();
             }

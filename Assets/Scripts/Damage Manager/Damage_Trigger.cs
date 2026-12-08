@@ -21,7 +21,10 @@ namespace Damage_Manager
         private void OnTriggerEnter2D(Collider2D other)
         {
             var player = other.gameObject.GetComponent<Player_Controller>();
-            if (player != null) player.PlayerKnockBack(gameObject.transform);
+
+            if (player == null) return;
+            player.Damage();
+            player.PlayerKnockBack(gameObject.transform);
             // Game_Manager.GameManagerInstance.RespawnPlayer();
         }
     }
