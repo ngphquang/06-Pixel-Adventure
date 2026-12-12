@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using Enemies;
+using UI;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -406,6 +407,12 @@ namespace Players
             if (skinManager == null) return;
 
             PlayerAnimator.runtimeAnimatorController = AnimatorOverrideControllersArray[skinManager.GetSkinIndex()];
+        }
+
+        private void OnPause()
+        {
+            print($"Pause at {Time.time}");
+            UI_In_Game_Manager.Instance.PauseButton();
         }
     }
 }
