@@ -23,6 +23,8 @@ namespace UI
         [SerializeField] private TextMeshProUGUI BuyText;
         [SerializeField] private TextMeshProUGUI PriceText;
         [SerializeField] private TextMeshProUGUI BankText;
+        private Level_Selection_Manager LevelSelectionManager;
+        private Main_Menu_Manager MainMenuManager;
         private int MaxSkinIndex;
 
         private void Awake()
@@ -34,6 +36,12 @@ namespace UI
         {
             LoadUnlockedSkin();
             UpdateSkinDisplay();
+            MainMenuManager = GetComponentInParent<Main_Menu_Manager>();
+            LevelSelectionManager =
+                MainMenuManager
+                    .GetComponentInChildren<
+                        Level_Selection_Manager>(
+                        true); //(true) make that we will find the component even when it's disabled.
         }
 
         private void LoadUnlockedSkin()
@@ -119,6 +127,7 @@ namespace UI
             else
             {
                 Skin_Manager.Instance.SetSkinIndex(CurrentSkinIndex);
+                MainMenuManager.SwitchUI(LevelSelectionManager.gameObject);
             }
 
             UpdateSkinDisplay();

@@ -51,6 +51,9 @@ namespace UI
         public void ContinueLevel()
         {
             var levelIndex = PlayerPrefs.GetInt("ContinueLevelIndex", 0);
+            var difficultyIndex = PlayerPrefs.GetInt("GameDifficulty", 1);
+
+            Difficulty_Manager.Instance.LoadDifficulty(difficultyIndex);
             SceneManager.LoadScene(levelIndex);
         }
     }

@@ -299,7 +299,7 @@ MonoBehaviour:
         m_MethodName: SwitchUI
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 197056133}
+          m_ObjectArgument: {fileID: 1925132971}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
@@ -4856,11 +4856,11 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 815678600}
         m_TargetAssemblyTypeName: UI.Main_Menu_Manager, Assembly-CSharp
-        m_MethodName: NewGame
-        m_Mode: 1
+        m_MethodName: SwitchUI
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 1719202845}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -5547,11 +5547,11 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 815678600}
         m_TargetAssemblyTypeName: UI.Main_Menu_Manager, Assembly-CSharp
-        m_MethodName: NewGame
-        m_Mode: 1
+        m_MethodName: SwitchUI
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 1719202845}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -6098,6 +6098,7 @@ MonoBehaviour:
   - {fileID: 1719202845}
   - {fileID: 1683112003}
   - {fileID: 197056133}
+  - {fileID: 1925132971}
   ContinueButton: {fileID: 1354983370}
 --- !u!1 &838925005
 GameObject:
@@ -6767,11 +6768,11 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 815678600}
         m_TargetAssemblyTypeName: UI.Main_Menu_Manager, Assembly-CSharp
-        m_MethodName: NewGame
-        m_Mode: 1
+        m_MethodName: SwitchUI
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 1719202845}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -7049,7 +7050,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1418e73f02d80e4699683f9e76fd9da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  Difficulty: 0
+  Difficulty: 1
 --- !u!1 &1310900665
 GameObject:
   m_ObjectHideFlags: 0
@@ -9364,7 +9365,7 @@ GameObject:
   - component: {fileID: 2038504012}
   - component: {fileID: 2038504013}
   m_Layer: 5
-  m_Name: GameObject
+  m_Name: New & Continue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

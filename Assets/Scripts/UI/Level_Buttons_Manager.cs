@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -23,6 +24,7 @@ namespace UI
         public void LoadLevel()
         {
             SceneManager.LoadScene(SceneName);
+            PlayerPrefs.SetInt("GameDifficulty", Convert.ToInt32(Difficulty_Manager.Instance.Difficulty));
         }
 
         private string BestTimeInfo()

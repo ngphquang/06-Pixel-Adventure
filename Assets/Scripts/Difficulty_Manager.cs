@@ -2,7 +2,7 @@ using UnityEngine;
 
 public enum DifficultyType
 {
-    Easy,
+    Easy = 1,
     Medium,
     Hard
 }
@@ -28,5 +28,11 @@ public class Difficulty_Manager : MonoBehaviour
     public void SetDifficulty(DifficultyType newDifficulty)
     {
         Difficulty = newDifficulty;
+    }
+
+    public void LoadDifficulty(int difficultyIndex)
+    {
+        Difficulty =
+            (DifficultyType)difficultyIndex; //Convert to difficultyIndex to DifficultyType; kinda the same as (int)difficultyIndex.
     }
 }
